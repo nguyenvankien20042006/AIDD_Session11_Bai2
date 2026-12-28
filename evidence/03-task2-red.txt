@@ -1,0 +1,106 @@
+✖ đổi giờ với body rỗng hoặc không phải đối tượng hợp lệ trả 400 (332.6545ms)
+✔ đổi giờ lịch không tồn tại trả 404 (3.1282ms)
+✖ đổi giờ với khung giờ sai, thiếu, bằng nhau hoặc ngoài 24h trả 400 (8.1657ms)
+✖ đổi giờ lịch đã hủy trả 409 và không đổi dữ liệu trong DB (12.9586ms)
+✖ đổi giờ lịch đã bắt đầu hoặc đã qua trả 409 và không đổi dữ liệu trong DB (7.3498ms)
+✖ đổi giờ với dữ liệu hợp lệ tạm trả 501 và chưa đổi giờ trong DB (7.8024ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 691.1952
+
+✖ failing tests:
+
+test at tests\reschedule.test.js:26:1
+✖ đổi giờ với body rỗng hoặc không phải đối tượng hợp lệ trả 400 (332.6545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/AI_Driven/homework-session-11-bank/ex08/app/tests/reschedule.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\reschedule.test.js:43:1
+✖ đổi giờ với khung giờ sai, thiếu, bằng nhau hoặc ngoài 24h trả 400 (8.1657ms)
+  AssertionError [ERR_ASSERTION]: Mong đợi 400 cho {}
+  
+  404 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/AI_Driven/homework-session-11-bank/ex08/app/tests/reschedule.test.js:59:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\reschedule.test.js:67:1
+✖ đổi giờ lịch đã hủy trả 409 và không đổi dữ liệu trong DB (12.9586ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/AI_Driven/homework-session-11-bank/ex08/app/tests/reschedule.test.js:76:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\reschedule.test.js:84:1
+✖ đổi giờ lịch đã bắt đầu hoặc đã qua trả 409 và không đổi dữ liệu trong DB (7.3498ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/AI_Driven/homework-session-11-bank/ex08/app/tests/reschedule.test.js:90:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\reschedule.test.js:113:1
+✖ đổi giờ với dữ liệu hợp lệ tạm trả 501 và chưa đổi giờ trong DB (7.8024ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 501
+  
+      at TestContext.<anonymous> (file:///C:/AI_Driven/homework-session-11-bank/ex08/app/tests/reschedule.test.js:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 501,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

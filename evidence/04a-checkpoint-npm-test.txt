@@ -1,0 +1,31 @@
+✔ đặt được một lịch hợp lệ (351.6468ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (2.0699ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (8.7589ms)
+✔ hai lịch liền kề đều được nhận (9.7861ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (10.0903ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (5.5181ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (10.9769ms)
+✔ hủy lịch không tồn tại trả 404 (1.4057ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (6.8861ms)
+✔ isBookingNotStarted: ngày tương lai trả về true dù giờ bắt đầu sớm hơn giờ hiện tại (0.5854ms)
+✔ isBookingNotStarted: cùng ngày và giờ bắt đầu sau giờ hiện tại trả về true (0.1142ms)
+✔ isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả về false (0.0781ms)
+✔ isBookingNotStarted: cùng ngày nhưng giờ bắt đầu đã qua trả về false (0.0704ms)
+✔ isBookingNotStarted: ngày đã qua trả về false dù giờ bắt đầu lớn hơn giờ hiện tại (0.0783ms)
+✔ isValidTimeRange: chấp nhận định dạng 24h HH:MM hợp lệ và endTime > startTime (0.1391ms)
+✔ isValidTimeRange: từ chối khi endTime bằng hoặc trước startTime (0.0632ms)
+✔ isValidTimeRange: từ chối định dạng sai hoặc ngoài 24h hoặc không phải chuỗi (0.0693ms)
+✔ đổi giờ với body rỗng hoặc không phải đối tượng hợp lệ trả 400 (288.073ms)
+✔ đổi giờ lịch không tồn tại trả 404 (2.1705ms)
+✔ đổi giờ với khung giờ sai, thiếu, bằng nhau hoặc ngoài 24h trả 400 (18.0148ms)
+✔ đổi giờ lịch đã hủy trả 409 và không đổi dữ liệu trong DB (11.2534ms)
+✔ đổi giờ lịch đã bắt đầu hoặc đã qua trả 409 và không đổi dữ liệu trong DB (12.1602ms)
+✔ đổi giờ với dữ liệu hợp lệ tạm trả 501 và chưa đổi giờ trong DB (6.4921ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1063.3057

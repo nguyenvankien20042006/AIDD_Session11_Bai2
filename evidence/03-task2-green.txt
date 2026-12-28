@@ -1,0 +1,14 @@
+✔ đổi giờ với body rỗng hoặc không phải đối tượng hợp lệ trả 400 (308.4634ms)
+✔ đổi giờ lịch không tồn tại trả 404 (2.4339ms)
+✔ đổi giờ với khung giờ sai, thiếu, bằng nhau hoặc ngoài 24h trả 400 (18.6699ms)
+✔ đổi giờ lịch đã hủy trả 409 và không đổi dữ liệu trong DB (16.9575ms)
+✔ đổi giờ lịch đã bắt đầu hoặc đã qua trả 409 và không đổi dữ liệu trong DB (13.8196ms)
+✔ đổi giờ với dữ liệu hợp lệ tạm trả 501 và chưa đổi giờ trong DB (7.2642ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 687.9447

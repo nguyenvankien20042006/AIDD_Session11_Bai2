@@ -1,0 +1,12 @@
+=== Tự kiểm điều "chưa có": PATCH /api/bookings/:id/reschedule ===
+1) POST http://127.0.0.1:5199/api/bookings
+   Request:  {"roomId":1,"owner":"Nam","title":"Kiểm thử API đổi giờ","date":"2099-08-01","startTime":"09:00","endTime":"10:00"}
+   Response: HTTP 201 {"ok":true}
+
+2) PATCH http://127.0.0.1:5199/api/bookings/4/reschedule
+   Request:  {"startTime":"11:00","endTime":"12:00"}
+   Response: HTTP 501 {"error":"Chưa hỗ trợ lưu giờ mới (chờ Task 3)"}
+
+3) GET http://127.0.0.1:5199/api/bookings (kiểm tra DB sau PATCH)
+   id=4, title="Kiểm thử API đổi giờ", date=2099-08-01, startTime=09:00, endTime=10:00, status=booked
+   Kết luận: Giờ vẫn giữ nguyên 09:00-10:00 (Task 3 chưa làm).

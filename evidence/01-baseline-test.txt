@@ -1,0 +1,17 @@
+✔ đặt được một lịch hợp lệ (235.1347ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (2.4375ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (8.9285ms)
+✔ hai lịch liền kề đều được nhận (10.1735ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (11.9406ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (6.5349ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (11.709ms)
+✔ hủy lịch không tồn tại trả 404 (1.3403ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (6.4517ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 606.5301

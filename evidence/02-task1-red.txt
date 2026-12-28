@@ -1,0 +1,25 @@
+file:///C:/AI_Driven/homework-session-11-bank/ex08/app/tests/date.test.js:3
+import {isBookingNotStarted, isValidTimeRange} from '../src/date.js';
+        ^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../src/date.js' does not provide an export named 'isBookingNotStarted'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1
+✖ tests\date.test.js (313.1236ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318.7458
+
+✖ failing tests:
+
+test at tests\date.test.js:1:1
+✖ tests\date.test.js (313.1236ms)
+  'test failed'

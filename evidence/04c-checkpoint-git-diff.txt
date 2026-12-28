@@ -1,0 +1,103 @@
+git : warning: in the working copy of 'server/index.js', LF will be replaced by CRLF the next time Git touches it
+At line:8 char:8
++ $df = (git diff 2>&1 | Out-String)
++        ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'src/date.js', LF will be replaced by CRLF the next time Git touches it
+diff --git a/server/index.js b/server/index.js
+index 2942073..54c4d17 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -3,7 +3,7 @@ import {existsSync, readFileSync, statSync} from 'node:fs';
+ import {createServer} from 'node:http';
+ import {extname, join, resolve, sep} from 'node:path';
+ import {fileURLToPath} from 'node:url';
+-import {generateWeeklyDates} from '../src/date.js';
++import {generateWeeklyDates, isBookingNotStarted, isValidTimeRange} from '../src/date.js';
+ import {db} from './db.js';
+ 
+ const distDir = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
+@@ -38,9 +38,6 @@ const getCurrentLocalDateTime = (now = new Date()) => {
+   };
+ };
+ 
+-const isBookingNotStarted = (booking, current = getCurrentLocalDateTime()) =>
+-  booking.date > current.date || (booking.date === current.date && booking.startTime > current.time);
+-
+ const send = (response, status, body) => {
+   response.writeHead(status, {'content-type': 'application/json; charset=utf-8'});
+   response.end(JSON.stringify(body));
+@@ -129,7 +126,7 @@ createServer(async (request, response) => {
+     } = JSON.parse(raw);
+ 
+     const isValidDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
+-    if (!roomId || !owner || !title || !isValidDate || !startTime || !endTime || endTime <= startTime) {
++    if (!roomId || !owner || !title || !isValidDate || !isValidTimeRange(startTime, endTime)) {
+       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
+     }
+ 
+@@ -241,6 +238,42 @@ createServer(async (request, response) => {
+ 
+     return send(response, 200, {ok: true, id: bookingId, status: 'cancelled', cancelledIds});
+   }
++
++  const rescheduleMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/reschedule$/);
++  if (request.method === 'PATCH' && rescheduleMatch) {
++    const bookingId = Number(rescheduleMatch[1]);
++    let raw = '';
++    for await (const chunk of request) raw += chunk;
++    let payload;
++    try {
++      payload = raw.trim() ? JSON.parse(raw) : null;
++    } catch {
++      return send(response, 400, {error: 'Dữ liệu JSON không hợp lệ'});
++    }
++    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
++      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
++    }
++
++    const existing = db
++      .prepare('SELECT id, room_id AS roomId, date, start_time AS startTime, end_time AS endTime, status FROM bookings WHERE id = ?')
++      .get(bookingId);
++    if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
++
++    const {startTime, endTime} = payload;
++    if (!isValidTimeRange(startTime, endTime)) {
++      return send(response, 400, {error: 'Khung giờ không hợp lệ'});
++    }
++
++    if (existing.status !== 'booked') {
++      return send(response, 409, {error: 'Không thể đổi giờ lịch đã hủy'});
++    }
++    if (!isBookingNotStarted(existing, getCurrentLocalDateTime())) {
++      return send(response, 409, {error: 'Không thể đổi giờ lịch đã bắt đầu hoặc đã qua'});
++    }
++
++    return send(response, 501, {error: 'Chưa hỗ trợ lưu giờ mới (chờ Task 3)'});
++  }
++
+   if (url.pathname.startsWith('/api/')) {
+     return send(response, 404, {error: 'Không tìm thấy'});
+   }
+diff --git a/src/date.js b/src/date.js
+index 14fd971..5b4e1f1 100644
+--- a/src/date.js
++++ b/src/date.js
+@@ -17,3 +17,15 @@ export function generateWeeklyDates(startDate, weeks) {
+   }
+   return dates;
+ }
++
++const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
++
++export function isBookingNotStarted(booking, current) {
++  return booking.date > current.date || (booking.date === current.date && booking.startTime > current.time);
++}
++
++export function isValidTimeRange(startTime, endTime) {
++  if (typeof startTime !== 'string' || typeof endTime !== 'string') return false;
++  if (!TIME_PATTERN.test(startTime) || !TIME_PATTERN.test(endTime)) return false;
++  return endTime > startTime;
++}

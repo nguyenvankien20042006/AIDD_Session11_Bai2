@@ -1,0 +1,16 @@
+✔ isBookingNotStarted: ngày tương lai trả về true dù giờ bắt đầu sớm hơn giờ hiện tại (0.5992ms)
+✔ isBookingNotStarted: cùng ngày và giờ bắt đầu sau giờ hiện tại trả về true (0.1123ms)
+✔ isBookingNotStarted: cùng ngày và đúng giờ bắt đầu trả về false (0.0804ms)
+✔ isBookingNotStarted: cùng ngày nhưng giờ bắt đầu đã qua trả về false (0.0726ms)
+✔ isBookingNotStarted: ngày đã qua trả về false dù giờ bắt đầu lớn hơn giờ hiện tại (0.0718ms)
+✔ isValidTimeRange: chấp nhận định dạng 24h HH:MM hợp lệ và endTime > startTime (0.1455ms)
+✔ isValidTimeRange: từ chối khi endTime bằng hoặc trước startTime (0.0804ms)
+✔ isValidTimeRange: từ chối định dạng sai hoặc ngoài 24h hoặc không phải chuỗi (0.0658ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.3354
